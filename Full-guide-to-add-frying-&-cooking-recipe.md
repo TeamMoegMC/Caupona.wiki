@@ -76,7 +76,39 @@ This recipe can overwrite food status of other items, and add effects, healing, 
 Moreover, if item specify inside can be smoked from other material, that material would also added into this recipe automatically. However, if item specify inside this recipe can be smoked into other material, the other material would be ignored, so you can disable auto cook of some item by adding them into this recipe.     
 With the example recipe, if you cooked mushroom inside a stew pot or pan, it would give you 3 hunger healing and 0.6 saturation modifier, however, you have a 100% chance to gain poison II for 20 seconds. 
 
+## Fluid Version
+We also have a fluid version of ingredient recipe.
+```
+{
+  "type": "caupona:fluid_food",
+  "fluid": "caupona:scalded_milk",
+  "heal": 0,
+  "item": {
+    "item": "minecraft:milk_bucket"
+  },
+  "effects":[
+    {
+      "level": 0,
+      "time": 400,
+      "effect": "minecraft:nausea",
+      "chance": 1.0
+    }
+  ]
+  "parts": 4,
+  "sat": 1.0
+}
+```
+
+
 # Stew Pot Related
+|Param|Description|
+|------|------|
+|type|is fluid food recipe|
+|fluid|Type of fluid|
+|item|A represent item for this fluid, with diet mod, diet value of this fluid would be a copy of this item.|
+|parts|How many bowl of fluid can the represent item, diet value of this fluid would also divide by this.|
+|sat/heal|Same as above|
+|effects|Same as above|
 
 ## Dissolve recipe
 Dissolve recipe is aim to add cooking time for some ingredient, and also disable all automatic recipe handling for it but not override its food value.   
