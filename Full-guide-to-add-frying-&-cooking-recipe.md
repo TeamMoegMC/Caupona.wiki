@@ -129,5 +129,17 @@ For example:
 |item|Ingredient of this recipe|
 |time|Additional cooking time to add|
 
-This would make all corns would not be automatically cooked, and also add 10 ticks to boil.  
+This would make all corns would not be automatically cooked, and also add 10 ticks to boil.   
 This is useful when you don't want something to cooked automatically. Such as most mods would make cooked corn pop corn, this would not happen when cooked inside the stew. 
+
+# Concepts for cooking and frying recipe
+Cooking and Frying recipe are condition based, they just carry a lot of conditions instead of specify each condition within it. Let's introduce condition first.
+## Stew Base Condition
+Stew base condition limits the base of stew. 
+### Base Fluid Tag
+```
+{
+  "tag": "modid:tagname1",
+}
+```
+Represents base fluid should have corresponding tag.
