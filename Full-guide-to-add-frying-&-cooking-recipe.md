@@ -131,15 +131,85 @@ For example:
 
 This would make all corns would not be automatically cooked, and also add 10 ticks to boil.   
 This is useful when you don't want something to cooked automatically. Such as most mods would make cooked corn pop corn, this would not happen when cooked inside the stew. 
-
-# Concepts for cooking and frying recipe
+# Cooking and Frying recipe
+If you are any sort of mod developer, use builders under `com.teammoeg.caupona.datagen` instead of writing json.
+## Concepts for recipe conditions
 Cooking and Frying recipe are condition based, they just carry a lot of conditions instead of specify each condition within it. Let's introduce condition first.
-## Stew Base Condition
-Stew base condition limits the base of stew. 
-### Base Fluid Tag
+### Stew Base Condition
+Stew base condition limits the base of stew, and also specify a way to modify base.
+#### Base Fluid Tag
 ```
 {
   "tag": "modid:tagname1",
 }
 ```
-Represents base fluid should have corresponding tag.
+Represents base type or fluid type should have corresponding tag. If fluid type equals provided type, base type of the fluid would be set to provided type.
+#### Fluid With Base
+```
+{
+  "fluid": "modid:fluid_type",
+}
+```
+This Represent the fluid type or base type should be the provided type. If fluid type equals provided type, base type of the fluid would be set to provided type.
+#### Fluid Type
+```
+{
+  "fluid_type": "modid:fluid_type",
+}
+```
+This Represent the fluid type must be the provided type. And would change base type to provided type.   
+
+### Ingredient Conditions
+Ingredient conditions specify a predicate to determine wether ingredients fits.
+#### Ingredient Numbers
+Numbers are used inside ingredient condition to provide a way to count ingredients.     
+Computed Number during a recipe check would be cached, so it would be performance friendly to use the same number repeatly.   
+##### Item Tag
+Item Tag means get total count of specified tags from all ingredients.    
+It can be a plain string `"modid:tag"` or
+```
+{
+  "tag":"modid:tag"
+}
+```
+They are the same.
+##### Item Type
+Item Type means get total count of specified item.    
+```
+{
+  "item":"modid:item"
+}
+```
+##### Constant
+This always return the provided constant integer number. It can be only a number like `1`.
+##### Ingredient
+Ingredient means getting total count of ingredients that fits the ingredient.
+```
+{
+  "ingredient":{"item":"modid:item"}
+}
+```
+Ingredient can be any ingredient.
+##### Sum
+Sum means getting a sum of a given list of number. It can be in a array: 
+```
+[
+  1,
+  "modid:tag",
+  ...
+]
+```
+Or 
+```
+{
+  "types":[
+    1,
+    "modid:tag",
+    ...
+  ]
+}
+```
+##### Nop
+Leave any number null or empty would cause a Nop Number, Always return 0.
+#### Number Conditions
+Conditions would check a number if it satisfis the condition.
