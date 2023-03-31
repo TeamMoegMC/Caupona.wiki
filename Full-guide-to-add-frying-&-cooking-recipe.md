@@ -212,4 +212,126 @@ Or
 ##### Nop
 Leave any number null or empty would cause a Nop Number, Always return 0.
 #### Number Conditions
-Conditions would check a number if it satisfis the condition.
+Conditions would check a number if it satisfis the condition. Mainly and Half are exclusive conditions, they can't be satisfy by different tags or items inside one recipe.    
+`type` is number mentioned above in conditions.
+##### Mainly
+Mainly require the number greater than 1/3 of all ingredient and greater than count of any other counting tags. 
+```
+{
+  "type": "caupona:meats/meat",
+  "cond": "mainly"
+}
+```
+##### Half
+Half require the number greater than half of all ingredient
+```
+{
+  "type": "caupona:eggs",
+  "cond": "half"
+},
+```
+##### Mainly Of
+Mainly of require the number greater than 1/3 of given tag and greater than cont of any other counting tags presents in the same ingredient with this tag.
+```
+{
+  "type": "caupona:vegetables/pumpkin",
+  "cond": "mainlyOf",
+  "tag": "caupona:vegetables"
+}
+```
+Tag means the tag type count as all ingredient.
+##### Contains
+Contains requires the number greater than 0.
+```
+{
+  "type": "caupona:vegetables",
+  "cond": "contains"
+},
+```
+##### Only
+Only requires the number equals total ingredient count.
+```
+{
+  "type": {
+    "item": "minecraft:bone"
+  },
+  "cond": "only"
+}
+```
+## Cooking Recipe
+Cooking Recipe means cooking stew inside pot.
+```
+{
+  "type": "caupona:cooking",
+  "allow": [
+    {
+      "type": "forge:raw_beef",
+      "cond": "mainly"
+    },
+    {
+      "type": "caupona:vegetables",
+      "cond": "contains"
+    }
+  ],
+  "base": [
+    {
+      "fluid": "caupona:stock"
+    }
+  ],
+  "density": 0.75,
+  "deny": [
+    {
+      "type": "caupona:seafood",
+      "cond": "contains"
+    },
+    {
+      "type": "caupona:cereals",
+      "cond": "contains"
+    }
+  ],
+  "output": "caupona:goulash",
+  "priority": 1152,
+  "time": 200
+}
+```
+|Param|Description|
+|------|------|
+|type|is cooking recipe|
+|allow|Ingredient conditions must be satisfied. Only if all allowed conditions satisfied does this recipe take effect|
+|base|Base condition. Any base condition satisfied would allow this recipe to take effect|
+|deny|Ingredient conditions should not be satisfied. Only if all denied conditions unsatisfied does this recipe take effect|
+|density|Minimum density required for this recipe in items per bowl.|
+|output|Output fluid type for this recipe.|
+|priority|Priority value of this recipe. Recommended values: 1024 for most specific recipes.128 for higher priority recipes. 64 for basic recipes. Negative for fallback and default recipes. You can add them up and add a small number to create final priority value.|
+|time|Additional cooking time of this recipe.|
+
+## Frying Recipe
+Frying Recipe means frying inside pan.
+```
+{
+  "type": "caupona:frying",
+  "allow": [
+    {
+      "type": "caupona:vegetables/roots",
+      "cond": "mainly"
+    }
+  ],
+  "deny": [
+    {
+      "type": "caupona:seafood",
+      "cond": "contains"
+    }
+  ],
+  "output": "caupona:sauteed_roots",
+  "priority": 128,
+  "time": 200
+}
+```
+|Param|Description|
+|------|------|
+|type|is frying recipe|
+|allow|Ingredient conditions must be satisfied. Only if all allowed conditions satisfied does this recipe take effect|
+|deny|Ingredient conditions should not be satisfied. Only if all denied conditions unsatisfied does this recipe take effect|
+|output|Output item type for this recipe.|
+|priority|Priority value of this recipe. Recommended values: 1024 for most specific recipes.128 for higher priority recipes. 64 for basic recipes. Negative for fallback and default recipes. You can add them up and add a small number to create final priority value.|
+|time|Additional cooking time of this recipe.|
