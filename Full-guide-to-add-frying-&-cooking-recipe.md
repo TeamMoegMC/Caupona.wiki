@@ -186,10 +186,16 @@ This always return the provided constant integer number. It can be only a number
 Ingredient means getting total count of ingredients that fits the ingredient.
 ```
 {
-  "ingredient":{"item":"modid:item"}
+  "ingredient":{"item":"modid:item"},
+  "description":"lang.key"
 }
 ```
-Ingredient can be any ingredient.
+|Param|Description|
+|------|------|
+|ingredient|Provide a ingredient to check.|
+|description|Can be language key or plain text, used in patchouli manual and JEI Page.|
+
+
 ##### Sum
 Sum means getting a sum of a given list of number. It can be in a array: 
 ```
@@ -291,7 +297,8 @@ Cooking Recipe means cooking stew inside pot.
   ],
   "output": "caupona:goulash",
   "priority": 1152,
-  "time": 200
+  "time": 200,
+  "removeNBT":false
 }
 ```
 |Param|Description|
@@ -304,6 +311,7 @@ Cooking Recipe means cooking stew inside pot.
 |output|Output fluid type for this recipe.|
 |priority|Priority value of this recipe. Recommended values: 1024 for most specific recipes.128 for higher priority recipes. 64 for basic recipes. Negative for fallback and default recipes. You can add them up and add a small number to create final priority value.|
 |time|Additional cooking time of this recipe.|
+|removeNBT|Does this recipe removes NBT after recipe complete, useful for mod compatible.|
 
 ## Frying Recipe
 Frying Recipe means frying inside pan.
@@ -324,7 +332,8 @@ Frying Recipe means frying inside pan.
   ],
   "output": "caupona:sauteed_roots",
   "priority": 128,
-  "time": 200
+  "time": 200,
+  "removeNBT":false
 }
 ```
 |Param|Description|
@@ -335,3 +344,4 @@ Frying Recipe means frying inside pan.
 |output|Output item type for this recipe.|
 |priority|Priority value of this recipe. Recommended values: 1024 for most specific recipes.128 for higher priority recipes. 64 for basic recipes. Negative for fallback and default recipes. You can add them up and add a small number to create final priority value.|
 |time|Additional cooking time of this recipe.|
+|removeNBT|Does this recipe removes NBT after recipe complete, useful for mod compatible.|
