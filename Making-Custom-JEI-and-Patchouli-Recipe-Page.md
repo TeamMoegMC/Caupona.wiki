@@ -23,7 +23,8 @@ After making your picture, put it in `assets/{Recipe Modid}/textures/gui/recipes
       "type": "caupona:fryrecipe",
       "base": "caupona:gravy_boat",
       "img": "caupona:textures/gui/recipes/frying/sauteed_hodgepodge.png",
-      "result": "caupona:sauteed_hodgepodge"
+      "result": "caupona:sauteed_hodgepodge",
+      "recipe": "caupona:frying/sauteed_hodgepodge"
     }
   ]
 }
@@ -34,7 +35,8 @@ Json Object inside `pages` is recipe image page:
   "type": "caupona:fryrecipe",
   "base": "caupona:gravy_boat",
   "img": "caupona:textures/gui/recipes/frying/sauteed_hodgepodge.png",
-  "result": "caupona:sauteed_hodgepodge"
+  "result": "caupona:sauteed_hodgepodge",
+  "recipe": "caupona:frying/sauteed_hodgepodge"
 }
 ```
 |Param|Description|
@@ -43,8 +45,9 @@ Json Object inside `pages` is recipe image page:
 |base|Base item, must be gravy boat for frying recipe.|
 |img|Recipe Image Location|
 |result|Result item id|
+|recipe|Recipe Resource Location|
 
-The template would check recipe recipe output to determine tooltip to display.    
+The template would check recipe id to determine tooltip to display.    
 ## Cooking Recipe
 ```
 {
@@ -56,7 +59,8 @@ The template would check recipe recipe output to determine tooltip to display.
       "type": "caupona:cookrecipe",
       "base": "caupona:milk_based",
       "img": "caupona:textures/gui/recipes/cooking/fish_chowder.png",
-      "result": "caupona:fish_chowder"
+      "result": "caupona:fish_chowder",
+      "recipe": "caupona:cooking/fish_chowder"
     }
   ]
 }
